@@ -1,0 +1,81 @@
+{
+  "_note": "SAMPLE DATA. Apne store ki asli maloomat se is poori file ko badal dein. Bot sirf isi ko sach maanta hai.",
+  "store": {
+    "name": "Bazaar Boutique",
+    "tagline": "Roz ka style, sahi daam par",
+    "greeting": "Assalam o Alaikum! Main Sana hoon, Bazaar Boutique ki sales consultant. Aap kis cheez ki talash mein hain? Main aap ke budget aur pasand ke hisaab se behtareen option dhoond deti hoon.",
+    "starter_chips": ["Lawn suits dekhein", "Tohfa chahiye", "Budget 3000 tak", "Delivery kaise hoti hai?"],
+    "trust_badges": ["Cash on Delivery", "3-5 din delivery", "Asaan exchange"],
+    "delivery": "Poore Pakistan mein TCS / Leopards se. Bare shehron mein 3-5 working days, baaqi shehron mein 5-7 working days. Delivery charges Rs. 200. Rs. 5,000 se upar ke order par delivery free.",
+    "payment": ["Cash on Delivery", "JazzCash", "Easypaisa", "Bank transfer"],
+    "returns": "Product kharab ya galat ho to parcel milne ke 7 din ke andar exchange ya return. Istemal shuda ya dhula hua saaman wapas nahi hota.",
+    "open_parcel": "Parcel courier ke saamne khol kar dekhne ki ijazat nahi hai, lekin kharab/galat product par 7 din mein exchange hai.",
+    "offers": [
+      "Rs. 5,000 se upar ke order par free delivery",
+      "2 ya zyada items par Rs. 300 off, code: PAIR300"
+    ],
+    "support": "WhatsApp: 03XX-XXXXXXX (subah 01:00 se raat 23:00 baje)"
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name": "Printed Lawn 3-Piece Suit",
+      "price": 3499,
+      "old_price": 4299,
+      "category": "Women / Lawn",
+      "options": "Size S, M, L, XL. Rang: Firozi, Maroon, Pista",
+      "stock": 24,
+      "description": "Soft cotton lawn, printed shirt + dupatta + plain trouser. Garmi aur roz ke istemal ke liye aaramdeh.",
+      "emoji": "👗",
+      "image": ""
+    },
+    {
+      "id": "p2",
+      "name": "Leather Handbag",
+      "price": 2799,
+      "old_price": null,
+      "category": "Accessories",
+      "options": "Rang: Black, Brown, Beige",
+      "stock": 12,
+      "description": "Roz ya office ke liye medium size handbag, zip pocket aur adjustable strap ke saath.",
+      "emoji": "👜",
+      "image": ""
+    },
+    {
+      "id": "p3",
+      "name": "Cotton Kurta (Men)",
+      "price": 2199,
+      "old_price": 2599,
+      "category": "Men / Kurta",
+      "options": "Size S, M, L, XL. Rang: White, Sky Blue, Black",
+      "stock": 31,
+      "description": "Pure cotton, halka aur aaramdeh, Jumma aur daily wear dono ke liye.",
+      "emoji": "👔",
+      "image": ""
+    },
+    {
+      "id": "p4",
+      "name": "Wireless Earbuds",
+      "price": 1999,
+      "old_price": 2999,
+      "category": "Electronics",
+      "options": "Rang: Black, White",
+      "stock": 18,
+      "description": "Bluetooth 5.3, charging case ke saath, roz ke gaanon aur calls ke liye.",
+      "emoji": "🎧",
+      "image": ""
+    },
+    {
+      "id": "p5",
+      "name": "Gift Combo (Handbag + Scarf)",
+      "price": 3999,
+      "old_price": 4799,
+      "category": "Gifts",
+      "options": "Rang: Black+Maroon, Beige+Pista",
+      "stock": 9,
+      "description": "Gift box packing ke saath handbag aur silk-feel scarf. Shaadi, Eid aur birthday tohfe ke liye.",
+      "emoji": "🎁",
+      "image": ""
+    }
+  ]
+}

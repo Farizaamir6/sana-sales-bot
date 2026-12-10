@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sana | Sales Assistant</title>
+<meta name="theme-color" content="#0B6E4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12251F;
+    --muted: #5E746B;
+    --brand: #0B6E4F;
+    --brand-deep: #084F39;
+    --brand-ink: #FFFFFF;
+    --marigold: #F0B429;
+    --marigold-ink: #3B2A00;
+    --surface: #FFFFFF;
+    --canvas: #E7EDEA;
+    --lattice: rgba(11, 110, 79, 0.07);
+    --bot: #FFFFFF;
+    --line: #D3DDD8;
+    --chip: #F3F7F5;
+    --danger: #B42318;
+    --shadow: 0 24px 60px -20px rgba(8, 40, 30, .35);
+    --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --urdu: "Noto Nastaliq Urdu", "Figtree", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #E6F0EB;
+      --muted: #93A9A0;
+      --brand: #1E9E74;
+      --brand-deep: #0F6B4F;
+      --surface: #14201C;
+      --canvas: #0C1411;
+      --lattice: rgba(60, 200, 150, 0.06);
+      --bot: #1C2B26;
+      --line: #28392F;
+      --chip: #1B2A25;
+      --shadow: 0 24px 60px -20px rgba(0, 0, 0, .7);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: min(100%, 460px);
+    height: min(100dvh, 860px);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  @media (max-width: 520px) {
+    .app { height: 100dvh; border-radius: 0; box-shadow: none; }
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 12px;
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  .avatar {
+    position: relative;
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--marigold);
+    color: var(--marigold-ink);
+    font: 700 20px/1 var(--display);
+  }
+  .avatar .live {
+    position: absolute; right: -1px; bottom: -1px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #4ADE80;
+    border: 2px solid var(--brand);
+  }
+  .who { flex: 1; min-width: 0; }
+  .who h1 {
+    margin: 0;
+    font: 700 18px/1.15 var(--display);
+    letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .who p { margin: 2px 0 0; font-size: 12.5px; opacity: .85; }
+  .icon-btn {
+    flex: none;
+    width: 38px; height: 38px;
+    border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.14);
+    color: inherit;
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,.24); }
+  .icon-btn svg { width: 19px; height: 19px; }
+
+  .trust {
+    display: flex; gap: 6px 16px; flex-wrap: wrap;
+    padding: 8px 16px;
+    background: var(--brand-deep);
+    color: rgba(255,255,255,.92);
+    font-size: 12px;
+  }
+  .trust span { display: inline-flex; align-items: center; gap: 5px; }
+  .trust svg { width: 13px; height: 13px; color: var(--marigold); }
+
+  /* ---------- Chat ---------- */
+  #chat {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 16px 8px;
+    display: flex; flex-direction: column; gap: 10px;
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(45deg, var(--lattice) 1px, transparent 1px),
+      linear-gradient(-45deg, var(--lattice) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .row { display: flex; gap: 8px; align-items: flex-end; max-width: 100%; }
+  .row.user { justify-content: flex-end; }
+  .mini {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--marigold); color: var(--marigold-ink);
+    font: 700 13px/1 var(--display);
+  }
+  .stack { display: flex; flex-direction: column; max-width: 82%; }
+  .row.user .stack { align-items: flex-end; }
+  .bubble {
+    padding: 10px 14px;
+    border-radius: 18px 18px 18px 5px;
+    background: var(--bot);
+    border: 1px solid var(--line);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .row.user .bubble {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--brand);
+    border-radius: 18px 18px 5px 18px;
+  }
+  .bubble.rtl {
+    direction: rtl; text-align: right;
+    font-family: var(--urdu);
+    line-height: 2.15;
+    font-size: 15px;
+  }
+  .bubble b { font-weight: 600; }
+  .stamp { margin: 3px 6px 0; font-size: 11px; color: var(--muted); }
+
+  .enter { animation: rise .22s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .typing { display: flex; align-items: center; gap: 8px; }
+  .typing .dots {
+    display: inline-flex; gap: 4px;
+    padding: 12px 14px;
+    background: var(--bot); border: 1px solid var(--line);
+    border-radius: 18px 18px 18px 5px;
+  }
+  .typing i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted); display: block;
+    animation: blink 1.1s infinite ease-in-out;
+  }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: none; } 40% { opacity: 1; transform: translateY(-2px); } }
+  .typing small { color: var(--muted); font-size: 12px; }
+
+  /* ---------- Product hang-tags ---------- */
+  .tags {
+    display: flex; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 2px -16px 0; padding: 14px 16px 12px 52px;
+    scrollbar-width: none;
+  }
+  .tags::-webkit-scrollbar { display: none; }
+  .tag-wrap {
+    flex: none; width: 212px;
+    scroll-snap-align: start;
+    filter: drop-shadow(0 1px 0 var(--line)) drop-shadow(0 8px 10px rgba(8, 40, 30, .12));
+  }
+  .tag {
+    background: var(--surface);
+    clip-path: polygon(0 16px, 16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    -webkit-mask: radial-gradient(circle 6.5px at 50% 17px, transparent 6px, #000 6.5px);
+            mask: radial-gradient(circle 6.5px at 50% 17px, transparent 6px, #000 6.5px);
+    padding: 34px 14px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .swatch {
+    position: relative;
+    height: 96px; border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 44px;
+    overflow: hidden;
+  }
+  .swatch img { width: 100%; height: 100%; object-fit: cover; }
+  .off {
+    position: absolute; top: 6px; right: 6px;
+    background: var(--marigold); color: var(--marigold-ink);
+    font: 700 12px/1 var(--display);
+    padding: 4px 7px; border-radius: 6px;
+  }
+  .tag h3 { margin: 0; font: 600 15px/1.25 var(--display); letter-spacing: -0.005em; }
+  .tag .opts {
+    margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .price { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+  .price strong { font: 700 21px/1 var(--display); letter-spacing: -0.02em; }
+  .price s { font-size: 12.5px; color: var(--muted); }
+  .tag .acts { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 4px; }
+  .btn {
+    border: 0; border-radius: 10px; cursor: pointer;
+    padding: 9px 12px;
+    font: 600 13px/1 var(--body);
+  }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.primary:hover { background: var(--brand-deep); }
+  .btn.ghost { background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--brand); }
+
+  /* ---------- Order slip ---------- */
+  .slip {
+    margin: 2px 0 0 36px;
+    max-width: 330px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--marigold);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .slip .head { display: flex; align-items: center; gap: 8px; color: var(--brand); font: 600 13px var(--body); }
+  .slip .head svg { width: 18px; height: 18px; }
+  .slip .oid { margin: 6px 0 10px; font: 700 24px/1 var(--display); letter-spacing: .02em; }
+  .slip dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; font-size: 13.5px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .slip dt { color: var(--muted); }
+  .slip dd { margin: 0; overflow-wrap: anywhere; }
+  .slip .total dd { font: 700 16px var(--display); }
+
+  /* ---------- Composer ---------- */
+  .dock { background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  #chips {
+    display: flex; gap: 8px;
+    overflow-x: auto; scrollbar-width: none;
+    padding: 10px 16px 2px;
+    min-height: 0;
+  }
+  #chips::-webkit-scrollbar { display: none; }
+  #chips:empty { display: none; }
+  .chip {
+    flex: none;
+    border: 1.5px solid var(--brand);
+    background: transparent; color: var(--brand);
+    padding: 7px 13px; border-radius: 999px;
+    font: 500 13.5px/1.2 var(--body);
+    cursor: pointer; white-space: nowrap;
+  }
+  .chip:hover { background: var(--brand); color: var(--brand-ink); }
+  @media (prefers-color-scheme: dark) { .chip { color: #7FE0BC; border-color: #2A7F62; } .chip:hover { background: var(--brand); color: #fff; } }
+  .chip.retry { border-color: var(--danger); color: var(--danger); }
+
+  form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px 6px 16px; }
+  textarea {
+    flex: 1; resize: none;
+    max-height: 120px; min-height: 44px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line); border-radius: 22px;
+    background: var(--chip); color: var(--ink);
+    font: 15px/1.4 var(--body);
+  }
+  textarea::placeholder { color: var(--muted); }
+  textarea:focus { outline: none; border-color: var(--brand); background: var(--surface); }
+  #send {
+    flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: var(--brand); color: var(--brand-ink);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  #send:hover:not(:disabled) { background: var(--brand-deep); }
+  #send:disabled { opacity: .45; cursor: not-allowed; }
+  #send svg { width: 20px; height: 20px; }
+  .note { margin: 0; padding: 0 16px 10px; font-size: 11.5px; color: var(--muted); }
+
+  :focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .typing i { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="avatar" aria-hidden="true">S<span class="live"></span></div>
+    <div class="who">
+      <h1 id="storeName">Sana</h1>
+      <p>Sana, sales consultant. Abhi online hain</p>
+    </div>
+    <button class="icon-btn" id="reset" type="button" aria-label="Nayi baat-cheet shuru karein" title="Nayi baat-cheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+  </header>
+  <div class="trust" id="trust"></div>
+
+  <section id="chat" role="log" aria-live="polite" aria-label="Baat-cheet"></section>
+
+  <div class="dock">
+    <div id="chips" aria-label="Jaldi jawab"></div>
+    <form id="form" autocomplete="off">
+      <textarea id="input" rows="1" dir="auto" maxlength="800" aria-label="Apna message likhein" placeholder="Yahan likhein (English, اردو ya Roman Urdu)"></textarea>
+      <button id="send" type="submit" aria-label="Bhejein" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+    <p class="note">Sana AI assistant hai. Order se pehle saari details aap se confirm ki jati hain.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const chat = $('#chat'), chipsEl = $('#chips'), input = $('#input'), sendBtn = $('#send');
+  const state = { sid: null, busy: false, config: null, log: [], lastText: '' };
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const SWATCHES = ['#DCEFE6', '#FBE8C4', '#E4E1F5', '#F9D9D3', '#D6E9F4'];
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const isUrdu = (s) => {
+    const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+    const la = (s.match(/[A-Za-z]/g) || []).length;
+    return ar > la;
+  };
+  const rs = (n) => 'Rs. ' + Number(n).toLocaleString('en-PK');
+  const clock = (t) => new Date(t).toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const toBottom = () => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+
+  /* ---------- Rendering ---------- */
+  function bubble(text, who, t, animate) {
+    const row = el('div', 'row ' + who + (animate ? ' enter' : ''));
+    if (who === 'bot') row.append(el('div', 'mini', 'S'));
+    const stack = el('div', 'stack');
+    const b = el('div', 'bubble' + (isUrdu(text) ? ' rtl' : ''), rich(text));
+    stack.append(b, el('span', 'stamp', clock(t)));
+    row.append(stack);
+    return row;
+  }
+
+  function productTag(p) {
+    const wrap = el('div', 'tag-wrap');
+    const tag = el('div', 'tag');
+    const sw = el('div', 'swatch');
+    sw.style.background = SWATCHES[(p.id.charCodeAt(p.id.length - 1) || 0) % SWATCHES.length];
+    if (p.image) {
+      const img = el('img'); img.src = p.image; img.alt = p.name; img.loading = 'lazy'; sw.append(img);
+    } else {
+      sw.textContent = p.emoji || '🛍️';
+    }
+    if (p.old_price && p.old_price > p.price) {
+      sw.append(el('span', 'off', '-' + Math.round((1 - p.price / p.old_price) * 100) + '%'));
+    }
+    const price = el('div', 'price', '<strong>' + rs(p.price) + '</strong>' + (p.old_price ? '<s>' + rs(p.old_price) + '</s>' : ''));
+    const acts = el('div', 'acts');
+    const order = el('button', 'btn primary', 'Order karein'); order.type = 'button';
+    order.onclick = () => send('Mujhe "' + p.name + '" order karna hai');
+    const more = el('button', 'btn ghost', 'Details'); more.type = 'button';
+    more.onclick = () => send('"' + p.name + '" ke baare mein batayein');
+    acts.append(order, more);
+    const h = el('h3'); h.textContent = p.name;
+    const o = el('p', 'opts'); o.textContent = p.options || '';
+    tag.append(sw, h, o, price, acts);
+    wrap.append(tag);
+    return wrap;
+  }
+
+  function slip(o) {
+    const s = el('div', 'slip');
+    const rows = [
+      ['Naam', o.customer_name], ['Phone', o.phone], ['Shehar', o.city],
+      ['Address', o.address], ['Items', o.items],
+    ].map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(String(v || '')) + '</dd>').join('');
+    s.innerHTML =
+      '<div class="head">' + CHECK + 'Order darj ho gaya</div>' +
+      '<div class="oid">' + esc(o.order_id) + '</div>' +
+      '<dl>' + rows + '<div class="total" style="display:contents"><dt>Total</dt><dd>' + rs(o.total_pkr) + '</dd></div></dl>';
+    return s;
+  }
+
+  function renderEntry(e, animate) {
+    if (e.r === 'user') { chat.append(bubble(e.text, 'user', e.t, animate)); return; }
+    chat.append(bubble(e.text, 'bot', e.t, animate));
+    if (e.products && e.products.length) {
+      const tags = el('div', 'tags' + (animate ? ' enter' : ''));
+      e.products.forEach((p) => tags.append(productTag(p)));
+      chat.append(tags);
+    }
+    if (e.order) chat.append(Object.assign(slip(e.order), animate ? { className: 'slip enter' } : {}));
+  }
+
+  function setChips(list) {
+    chipsEl.replaceChildren();
+    (list || []).forEach((c) => {
+      const o = typeof c === 'string' ? { label: c } : c;
+      const b = el('button', 'chip' + (o.retry ? ' retry' : '')); b.type = 'button'; b.textContent = o.label;
+      b.onclick = () => (o.retry ? send(state.lastText, true) : send(o.label));
+      chipsEl.append(b);
+    });
+  }
+
+  function showTyping() {
+    const t = el('div', 'typing enter');
+    t.id = 'typing';
+    t.append(el('div', 'mini', 'S'), el('span', 'dots', '<i></i><i></i><i></i>'), el('small', null, 'Sana likh rahi hain'));
+    chat.append(t); toBottom();
+  }
+  const hideTyping = () => { const t = $('#typing'); if (t) t.remove(); };
+
+  function persist() {
+    store.set('sana_log', JSON.stringify(state.log.slice(-60)));
+    if (state.sid) store.set('sana_sid', state.sid);
+  }
+
+  function push(entry, animate = true) {
+    state.log.push(entry);
+    renderEntry(entry, animate);
+    persist();
+    toBottom();
+  }
+
+  /* ---------- Sending ---------- */
+  async function send(text, isRetry = false) {
+    text = (text || '').trim();
+    if (!text || state.busy) return;
+    state.lastText = text;
+    setChips([]);
+    if (!isRetry) push({ r: 'user', text, t: Date.now() });
+    input.value = ''; autosize();
+    state.busy = true; sendBtn.disabled = true;
+    showTyping();
+    const t0 = performance.now();
+    let data;
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, session_id: state.sid }),
+      });
+      if (!res.ok) throw new Error('http ' + res.status);
+      data = await res.json();
+    } catch (err) {
+      hideTyping();
+      push({ r: 'bot', text: 'Connection mein masla aa gaya. Internet check kar ke dobara koshish karein.', t: Date.now() });
+      setChips([{ label: 'Dobara bhejein', retry: true }]);
+      state.busy = false; sendBtn.disabled = !input.value.trim();
+      return;
+    }
+    state.sid = data.session_id;
+    const natural = Math.min(1600, 500 + data.reply.length * 9);
+    await sleep(Math.max(0, natural - (performance.now() - t0)));
+    hideTyping();
+    push({ r: 'bot', text: data.reply, products: data.products, order: data.order, chips: data.quick_replies, t: Date.now() });
+    setChips(data.quick_replies);
+    state.busy = false; sendBtn.disabled = !input.value.trim();
+    input.focus({ preventScroll: true });
+  }
+
+  /* ---------- Input behaviour ---------- */
+  function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+  input.addEventListener('input', () => { autosize(); sendBtn.disabled = state.busy || !input.value.trim(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); }
+  });
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+
+  /* ---------- Start / reset ---------- */
+  function greeting() {
+    chat.replaceChildren(); state.log = [];
+    const g = { r: 'bot', text: state.config.greeting, t: Date.now() };
+    push(g, false);
+    setChips(state.config.starter_chips);
+  }
+
+  function newChat() {
+    store.del('sana_log'); store.del('sana_sid');
+    state.sid = null; state.lastText = '';
+    greeting();
+  }
+  $('#reset').addEventListener('click', () => { if (confirm('Nayi baat-cheet shuru karein? Purani baat-cheet saaf ho jayegi.')) newChat(); });
+
+  async function init() {
+    try {
+      state.config = await (await fetch('/api/config')).json();
+    } catch {
+      state.config = { name: 'Sana', greeting: 'Assalam o Alaikum! Main Sana hoon. Aap kis cheez ki talash mein hain?', starter_chips: [], trust_badges: [] };
+    }
+    $('#storeName').textContent = state.config.name;
+    document.title = state.config.name + ' | Sana';
+    $('#trust').innerHTML = (state.config.trust_badges || []).map((t) => '<span>' + CHECK + esc(t) + '</span>').join('');
+
+    let saved = [];
+    try { saved = JSON.parse(store.get('sana_log') || '[]'); } catch {}
+    state.sid = store.get('sana_sid');
+    if (saved.length && state.sid) {
+      state.log = saved;
+      saved.forEach((e) => renderEntry(e, false));
+      const last = saved[saved.length - 1];
+      if (last.r === 'bot') setChips(last.chips);
+      chat.scrollTop = chat.scrollHeight;
+    } else {
+      greeting();
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

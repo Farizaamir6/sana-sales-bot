@@ -1,0 +1,12 @@
+# Environment variables (API key protect karne ke liye)
+.env
+
+# Node modules
+node_modules/
+
+# Orders file
+orders.jsonl
+
+# OS files
+.DS_Store
+Thumbs.db

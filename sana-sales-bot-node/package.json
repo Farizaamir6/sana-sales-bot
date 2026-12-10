@@ -1,0 +1,16 @@
+{
+  "name": "sana-sales-bot",
+  "version": "1.0.0",
+  "description": "Sana: Pakistani e-commerce sales assistant (Gemini + Express)",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "start:noenv": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "express": "^4.21.0"
+  }
+}
