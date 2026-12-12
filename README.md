@@ -17,7 +17,7 @@ copy .env.example .env
 
 .env file ko Notepad se kholo aur apni Gemini API key daalo:
 GEMINI_API_KEY=apni_api_key_yahan
-GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 Server start karo:
 npm start
